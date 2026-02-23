@@ -135,15 +135,78 @@ await client.send('你好，请介绍一下自己');
 
 ### 消息格式
 
+#### 发送消息（Electron → OpenClaw）
+
 ```json
 {
   "type": 0,
-  "clientId": "user-123",
+  "clientId": "user-123",           // 发送方：Electron 客户端 ID
   "messageId": "msg-uuid",
-  "timestamp": 1709078400000000000,
-  "data": "base64 encoded message"
+  "timestamp": 1709078400000,
+  "data": "你好，AI"
 }
 ```
+
+#### 回复消息（OpenClaw → Electron）
+
+```json
+{
+  "type": 0,
+  "clientId": "openclaw-gateway-1", // 发送方：OpenClaw 实例
+  "messageId": "msg-uuid",
+  "timestamp": 1709078400000,
+  "data": "你好！有什么可以帮助你的？",
+  "route": "user-123"               // 接收方：Electron 客户端 ID ← 关键
+}
+```
+
+## 消息路由
+
+### 关键字段
+
+- **`clientId`**: 发送方标识（谁发送的）
+- **`route`**: 接收方标识（发给谁的）⭐ **关键字段**
+
+### 路由流程
+
+```
+1. Electron 客户端 (clientId="user-123") 发送消息
+   ↓
+2. Stratix Gateway 记录连接映射
+   ↓
+3. OpenClaw Plugin 接收消息，提取 clientId
+   ↓
+4. AI 处理并生成响应
+   ↓
+5. OpenClaw Plugin 发送响应 (route="user-123")  ← 关键：指定目标
+   ↓
+6. Stratix Gateway 根据 route 字段路由到对应客户端
+   ↓
+7. Electron 客户端 (user-123) 接收响应
+```
+
+### 代码示例
+
+```typescript
+// 接收消息时记录客户端 ID
+ws.onMessage((msg) => {
+  const electronClientId = msg.clientId;  // "user-123"
+  
+  // 存储到会话上下文
+  session.context.set('targetClient', electronClientId);
+});
+
+// 发送消息时指定目标
+messaging.send({
+  to: "user-123",  // 目标客户端 ID
+  text: "你好！"
+});
+
+// 插件内部会构造：
+// { ..., route: "user-123" }
+```
+
+详细文档请查看 [docs/ROUTING.md](./docs/ROUTING.md)
 
 ## 监控
 
