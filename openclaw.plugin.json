@@ -4,7 +4,7 @@
   "selectionLabel": "Stratix (Electron Client)",
   "docsPath": "/channels/stratix",
   "docsLabel": "stratix",
-  "blurb": "Native Electron client messaging via Stratix gateway.",
-  "aliases": ["electron"],
+  "blurb": "Native Electron Stratix client messaging via Stratix gateway.",
+  "aliases": ["Stratix"],
   "order": 100
 }
