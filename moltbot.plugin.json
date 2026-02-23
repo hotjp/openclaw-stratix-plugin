@@ -1,0 +1,10 @@
+{
+  "id": "stratix",
+  "label": "Stratix",
+  "selectionLabel": "Stratix (Electron Client)",
+  "docsPath": "/channels/stratix",
+  "docsLabel": "stratix",
+  "blurb": "Native Electron Stratix client messaging via Stratix gateway.",
+  "aliases": ["Stratix"],
+  "order": 100
+}

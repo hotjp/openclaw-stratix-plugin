@@ -53,6 +53,7 @@
   "files": [
     "dist",
     "openclaw.plugin.json",
+    "moltbot.plugin.json",
     "README.md",
     "LICENSE"
   ],
