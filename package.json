@@ -1,0 +1,46 @@
+{
+  "name": "@openclaw/stratix",
+  "version": "1.0.0",
+  "description": "OpenClaw channel plugin for Stratix Electron clients",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "openclaw": {
+    "extensions": ["./src/index.ts"],
+    "channel": {
+      "id": "stratix",
+      "label": "Stratix",
+      "selectionLabel": "Stratix (Electron Client)",
+      "docsPath": "/channels/stratix",
+      "docsLabel": "stratix",
+      "blurb": "Native Electron client messaging via Stratix gateway.",
+      "order": 100
+    },
+    "install": {
+      "npmSpec": "@openclaw/stratix",
+      "defaultChoice": "local"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "jose": "^5.9.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.10.0"
+  },
+  "files": [
+    "dist",
+    "openclaw.plugin.json"
+  ],
+  "keywords": [
+    "openclaw",
+    "channel",
+    "stratix",
+    "electron"
+  ],
+  "license": "MIT"
+}
