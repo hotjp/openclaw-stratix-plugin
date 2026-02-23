@@ -1,6 +1,6 @@
 {
   "name": "openclaw-stratix-plugin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "OpenClaw channel plugin for Stratix Electron clients",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
