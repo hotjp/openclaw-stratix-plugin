@@ -1,85 +1,87 @@
 # OpenClaw Stratix Channel Plugin
 
+[![npm version](https://badge.fury.io/js/openclaw-stratix-plugin.svg)](https://badge.fury.io/js/openclaw-stratix-plugin)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 连接 OpenClaw 到 Stratix Gateway，实现与 Electron 客户端的双向消息通信。
 
-## 架构
-
-```
-┌─────────────────────────────────────────────────────┐
-│              Stratix Gateway (Go)                    │
-│  - WebSocket 连接 10 万+ Electron 客户端           │
-│  - 路由消息到对应的 OpenClaw Gateway 实例          │
-└──────────────────────┬──────────────────────────────┘
-                       │ WebSocket
-        ┌──────────────┴──────────────┐
-        │                             │
-┌───────▼────────┐           ┌──────▼────────┐
-│ OpenClaw GW #1  │    ...    │ OpenClaw GW #N │
-│  (Plugin)       │           │  (Plugin)       │
-└───────┬────────┘           └──────┬────────┘
-        │                             │
-        └──────────────┬──────────────┘
-                       │ AI 响应
-              ┌────────▼────────┐
-              │ LLM Provider    │
-              └─────────────────┘
-```
-
-## 快速开始
-
-### 1. 安装插件
+## 安装
 
 ```bash
-cd /root/.openclaw/workspace/openclaw-stratix-plugin
-npm install
-npm run build
+npm install openclaw-stratix-plugin
 ```
 
-### 2. 配置 OpenClaw Gateway
+## API
 
-编辑 OpenClaw 配置文件：
+### StratixWebSocket
 
-```json
-{
-  "channels": {
-    "stratix": {
-      "enabled": true,
-      "gatewayUrl": "ws://localhost:8080/ws",
-      "clientId": "openclaw-gateway-1",
-      "connectionMode": "websocket",
-      "maxReconnectAttempts": 10,
-      "reconnectDelay": 3000
-    }
-  }
+```typescript
+import { StratixWebSocket } from 'openclaw-stratix-plugin/websocket';
+
+const ws = new StratixWebSocket({
+  accountId: 'default',
+  gatewayUrl: 'ws://localhost:8080/ws',
+  clientId: 'openclaw-default',
+  maxReconnectAttempts: 10,
+  reconnectDelay: 3000,
+});
+
+// 连接（可选加载历史）
+await ws.connect(true, 100);  // loadHistory=true, historyLimit=100
+
+// 发送文本消息
+ws.sendText('Hello World', 'target-client-id');
+
+// 发送二进制消息（自动分片）
+ws.sendBinary(buffer, 'image/png', { compressed: true });
+
+// 接收消息
+ws.onMessage((msg) => {
+  console.log('Message:', msg);
+});
+
+// 连接状态变化
+ws.onConnectionChange((state) => {
+  console.log('State:', state);
+});
+
+// 获取内存统计
+const stats = ws.getMemoryStats();
+// { queueSize, maxQueueSize, pendingChunks, chunkBufferBytes, handlerCount }
+
+// 断开连接
+ws.disconnect();
+
+// 移除消息处理器
+ws.offMessage(handler);
+```
+
+### 消息类型
+
+```typescript
+interface StratixMessage {
+  type: number;        // 0: Text, 1: Binary, 2: Control, 3: Chunk
+  clientId: string;    // 发送方客户端 ID
+  messageId: string;   // 消息唯一 ID
+  timestamp: number;   // 时间戳
+  
+  // Text/Binary
+  data?: string;       // 文本内容
+  binaryData?: string; // Base64 编码的二进制数据
+  contentType?: string; // MIME 类型
+  compressed?: boolean; // 是否压缩
+  size?: number;       // 原始大小
+  
+  // Control
+  action?: 'load_history' | 'ping' | 'pong';
+  limit?: number;
+  
+  // Chunking
+  chunkIndex?: number;
+  chunkTotal?: number;
+  chunkId?: string;
 }
 ```
-
-### 3. 启动 Stratix Gateway
-
-```bash
-cd /root/.openclaw/workspace/stratix-gateway
-bash scripts/start.sh
-```
-
-### 4. 重启 OpenClaw Gateway
-
-```bash
-openclaw gateway restart
-```
-
-## 配置选项
-
-| 选项 | 类型 | 默认值 | 说明 |
-|------|------|--------|------|
-| `enabled` | boolean | false | 是否启用插件 |
-| `gatewayUrl` | string | "ws://localhost:8080/ws" | Stratix Gateway WebSocket URL |
-| `clientId` | string | "openclaw-default" | 此 OpenClaw 实例的客户端 ID |
-| `connectionMode` | enum | "websocket" | 连接模式：websocket / polling |
-| `pollingInterval` | number | 5 | 轮询间隔（秒） |
-| `maxReconnectAttempts` | number | 10 | 最大重连次数 |
-| `reconnectDelay` | number | 3000 | 重连延迟（毫秒） |
-| `encryption.enabled` | boolean | false | 是否启用加密 |
-| `auth.enabled` | boolean | false | 是否启用认证 |
 
 ## 消息流程
 

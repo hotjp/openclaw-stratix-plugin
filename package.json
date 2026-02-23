@@ -1,29 +1,44 @@
 {
-  "name": "@openclaw/stratix",
+  "name": "openclaw-stratix-plugin",
   "version": "1.0.0",
   "description": "OpenClaw channel plugin for Stratix Electron clients",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "openclaw": {
-    "extensions": ["./src/index.ts"],
-    "channel": {
-      "id": "stratix",
-      "label": "Stratix",
-      "selectionLabel": "Stratix (Electron Client)",
-      "docsPath": "/channels/stratix",
-      "docsLabel": "stratix",
-      "blurb": "Native Electron client messaging via Stratix gateway.",
-      "order": 100
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
-    "install": {
-      "npmSpec": "@openclaw/stratix",
-      "defaultChoice": "local"
+    "./types": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/types/index.js",
+      "default": "./dist/types/index.js"
+    },
+    "./websocket": {
+      "types": "./dist/websocket.d.ts",
+      "import": "./dist/websocket.js",
+      "default": "./dist/websocket.js"
+    },
+    "./config": {
+      "types": "./dist/config.d.ts",
+      "import": "./dist/config.js",
+      "default": "./dist/config.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "types": ["dist/types/index.d.ts"],
+      "websocket": ["dist/websocket.d.ts"],
+      "config": ["dist/config.d.ts"]
     }
   },
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "prepack": "npm run build"
+    "clean": "rm -rf dist",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "jose": "^5.9.3"
@@ -34,13 +49,31 @@
   },
   "files": [
     "dist",
-    "openclaw.plugin.json"
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
   ],
   "keywords": [
     "openclaw",
     "channel",
     "stratix",
-    "electron"
+    "electron",
+    "websocket",
+    "messaging",
+    "realtime",
+    "plugin"
   ],
-  "license": "MIT"
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/openclaw-stratix-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/openclaw-stratix-plugin/issues"
+  },
+  "homepage": "https://github.com/yourusername/openclaw-stratix-plugin#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  }
 }

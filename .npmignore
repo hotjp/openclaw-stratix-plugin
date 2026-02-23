@@ -1,0 +1,43 @@
+# Source files
+src
+types
+
+# Build config
+tsconfig.json
+*.tsbuildinfo
+
+# Development
+node_modules
+.idea
+.vscode
+*.swp
+*.swo
+
+# Git
+.git
+.gitignore
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Docs (keep README.md and LICENSE)
+docs
+PUBLISHING.md
+
+# Test
+**/*.test.ts
+**/*.spec.ts
+coverage
+dist/test-import.js
+dist/**/*.js.map
+dist/**/*.d.ts.map
