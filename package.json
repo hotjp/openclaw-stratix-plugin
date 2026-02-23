@@ -33,6 +33,9 @@
       "config": ["dist/config.d.ts"]
     }
   },
+  "moltbot": {
+    "extensions": ["./dist/index.js"]
+  },
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
