@@ -1,3 +1,4 @@
+import WebSocket from "ws";
 import type { ResolvedStratixAccount, StratixMessage, StratixConnectionState, DEFAULT_MESSAGE_OPTIONS } from "./types/index.js";
 import { DEFAULT_MESSAGE_OPTIONS as MSG_OPTS } from "./types/index.js";
 
@@ -133,7 +134,7 @@ export class StratixWebSocket {
         resolve();
       };
 
-      this.ws.onmessage = (event: MessageEvent) => {
+      this.ws.onmessage = (event: any) => {
         try {
           const msg: StratixMessage = JSON.parse(event.data.toString());
           
@@ -155,7 +156,7 @@ export class StratixWebSocket {
         }
       };
 
-      this.ws.onerror = (error: Event) => {
+      this.ws.onerror = (error: any) => {
         this.clearConnectTimeout();
         this.state.lastError = error as any;
         this.state.connecting = false;

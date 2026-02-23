@@ -281,3 +281,6 @@ export const stratixPlugin: ChannelPlugin<ResolvedStratixAccount> = {
     ],
   },
 };
+export default function register(api) {
+  api.registerChannel({ plugin: stratixPlugin });
+}

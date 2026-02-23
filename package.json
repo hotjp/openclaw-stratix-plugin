@@ -1,6 +1,5 @@
 {
   "name": "openclaw-stratix-plugin",
-  
   "version": "1.0.0",
   "description": "OpenClaw channel plugin for Stratix Electron clients",
   "main": "dist/index.js",
@@ -29,31 +28,45 @@
   },
   "typesVersions": {
     "*": {
-      "types": ["dist/types/index.d.ts"],
-      "websocket": ["dist/websocket.d.ts"],
-      "config": ["dist/config.d.ts"]
+      "types": [
+        "dist/types/index.d.ts"
+      ],
+      "websocket": [
+        "dist/websocket.d.ts"
+      ],
+      "config": [
+        "dist/config.d.ts"
+      ]
     }
   },
   "moltbot": {
-    "extensions": ["./dist/index.js"],
+    "extensions": [
+      "./dist/index.js"
+    ],
     "channel": {
       "id": "stratix",
       "label": "Stratix",
       "selectionLabel": "Stratix (Electron Client)",
       "docsPath": "/channels/stratix",
       "blurb": "Native Electron Stratix client messaging via Stratix gateway.",
-      "aliases": ["stratix"]
+      "aliases": [
+        "stratix"
+      ]
     }
   },
   "openclaw": {
-    "extensions": ["./dist/index.js"],
+    "extensions": [
+      "./dist/index.js"
+    ],
     "channel": {
       "id": "stratix",
       "label": "Stratix",
       "selectionLabel": "Stratix (Electron Client)",
       "docsPath": "/channels/stratix",
       "blurb": "Native Electron Stratix client messaging via Stratix gateway.",
-      "aliases": ["stratix"]
+      "aliases": [
+        "stratix"
+      ]
     }
   },
   "scripts": {
@@ -64,11 +77,13 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "jose": "^5.9.3"
+    "jose": "^5.9.3",
+    "ws": "^8.19.0"
   },
   "devDependencies": {
-    "typescript": "^5.6.0",
-    "@types/node": "^22.10.0"
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.18.1",
+    "typescript": "^5.6.0"
   },
   "files": [
     "dist",
