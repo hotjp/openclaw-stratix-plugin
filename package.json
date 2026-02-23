@@ -1,5 +1,6 @@
 {
   "name": "openclaw-stratix-plugin",
+  
   "version": "1.0.0",
   "description": "OpenClaw channel plugin for Stratix Electron clients",
   "main": "dist/index.js",
@@ -34,7 +35,26 @@
     }
   },
   "moltbot": {
-    "extensions": ["./dist/index.js"]
+    "extensions": ["./dist/index.js"],
+    "channel": {
+      "id": "stratix",
+      "label": "Stratix",
+      "selectionLabel": "Stratix (Electron Client)",
+      "docsPath": "/channels/stratix",
+      "blurb": "Native Electron Stratix client messaging via Stratix gateway.",
+      "aliases": ["stratix"]
+    }
+  },
+  "openclaw": {
+    "extensions": ["./dist/index.js"],
+    "channel": {
+      "id": "stratix",
+      "label": "Stratix",
+      "selectionLabel": "Stratix (Electron Client)",
+      "docsPath": "/channels/stratix",
+      "blurb": "Native Electron Stratix client messaging via Stratix gateway.",
+      "aliases": ["stratix"]
+    }
   },
   "scripts": {
     "build": "tsc",

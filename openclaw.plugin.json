@@ -6,5 +6,17 @@
   "docsLabel": "stratix",
   "blurb": "Native Electron Stratix client messaging via Stratix gateway.",
   "aliases": ["Stratix"],
-  "order": 100
+  "order": 100,
+  "name": "Stratix Channel Plugin",
+  "version": "1.0.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "gatewayUrl": { "type": "string" }
+    }
+  },
+  "uiHints": {
+    "gatewayUrl": { "label": "Gateway URL" }
+  }
 }
